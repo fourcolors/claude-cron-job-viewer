@@ -1,6 +1,6 @@
 import Foundation
 
-struct ClaudeJob: Identifiable, Codable, Equatable {
+struct ClaudeJob: Identifiable, Codable, Equatable, Hashable {
     var id: UUID = UUID()
     var name: String
     var description: String = ""
@@ -33,7 +33,7 @@ struct ClaudeJob: Identifiable, Codable, Equatable {
         }
     }
 
-    enum ScheduleType: Codable, Equatable {
+    enum ScheduleType: Codable, Equatable, Hashable {
         case daily(hour: Int, minute: Int)
         case weekly(day: Int, hour: Int, minute: Int) // day: 1=Sunday, 7=Saturday
         case multipleTimes([TimeInterval]) // Seconds from start of day
